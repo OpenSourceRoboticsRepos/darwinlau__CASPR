@@ -102,7 +102,8 @@ dynamics and reproduce the reference quintic trajectory to 3.8e-3. Whole demo ta
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2016/repos/darwinlau__CASPR
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/darwinlau__CASPR.git
+cd darwinlau__CASPR
 docker build --progress=plain -t osrr/darwinlau__caspr:demo .
 docker run --rm --name osrr_caspr osrr/darwinlau__caspr:demo
 # a single example:
