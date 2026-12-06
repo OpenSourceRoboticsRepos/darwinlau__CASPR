@@ -4,23 +4,23 @@ year: 2016
 repo: darwinlau__CASPR
 url: https://github.com/darwinlau/CASPR
 commit: a6971ee
-paper: CASPR: A comprehensive cable-robot analysis and simulation platform for the research of cable-driven parallel robots
+paper: "CASPR: A comprehensive cable-robot analysis and simulation platform for the research of cable-driven parallel robots"
 languages: MATLAB (C/C++ only for hardware drivers)
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/octave_port.sh, docker/octave_port.py, docker/gen_octave_enums.py, docker/octave_shims/ (xmlread, optimoptions, quadprog, linprog, ode113, verLessThan, caspr_octave_init, caspr_demo_check)
 base_image: gnuoctave/octave:9.4.0
-gpu_required: no
+gpu_required: "no"
 data: bundled (XML robot models and trajectories in data/model_config)
 demo: 10 upstream example scripts under GNU Octave (IK, FK, 6 inverse-dynamics solvers, forward dynamics, computed-torque control) on the bundled planar XY / BMArm models, each validated numerically
 run_command: docker build --progress=plain -t osrr/darwinlau__caspr:demo . && docker run --rm --name osrr_caspr osrr/darwinlau__caspr:demo
 result: success
-result_detail: 10/10 examples PASS under Octave 9.4: IK 101 steps; FK length error 4.2e-3; ID closed-form/QP/LP/min-inf-norm/optimally-safe/feasible-polygon 0 solver errors; FD vs ref max err 3.8e-3; CTC tracking err 3.1e-4
-fixes: Octave port applied to an image copy: removed methods(Abstract) blocks; MATLAB enumerations (68) -> numeric Constant classes; inlined self-referencing constant in property default; xmlread shim via Java DOM; optimoptions/quadprog(qp)/linprog(glpk)/ode113(ode45) shims; verLessThan shim so CASPR's round(x,n) works; initialise_CASPR replaced (no matlab.unittest)
+result_detail: "10/10 examples PASS under Octave 9.4: IK 101 steps; FK length error 4.2e-3; ID closed-form/QP/LP/min-inf-norm/optimally-safe/feasible-polygon 0 solver errors; FD vs ref max err 3.8e-3; CTC tracking err 3.1e-4"
+fixes: "Octave port applied to an image copy: removed methods(Abstract) blocks; MATLAB enumerations (68) -> numeric Constant classes; inlined self-referencing constant in property default; xmlread shim via Java DOM; optimoptions/quadprog(qp)/linprog(glpk)/ode113(ode45) shims; verLessThan shim so CASPR's round(x,n) works; initialise_CASPR replaced (no matlab.unittest)"
 image_size: 4.33 GB
 build_minutes: 1
 work_minutes: 90
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
