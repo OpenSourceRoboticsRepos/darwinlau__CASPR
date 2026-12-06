@@ -61,3 +61,10 @@ Not working under Octave: `lsqnonlin`/`fmincon`-based FK and design optimisation
 the workspace example scripts (they call factory methods with signatures that no longer match the
 library at this commit - also broken in MATLAB), `quatnormalize`, GUI, `.mlx` tutorials, unit tests
 (`matlab.unittest`), hardware interfaces.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/darwinlau__caspr:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/darwinlau__caspr:demo osrr/darwinlau__caspr:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
